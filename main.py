@@ -55,7 +55,7 @@ def add_employee():
     print(
         "\nEmployee added"
     )
-    
+
 def view_employees():
 
     print("\nALL EMPLOYEES\n")
@@ -75,6 +75,43 @@ def view_employees():
         print(
             f"{row[0]} | {row[1]} | ₹{row[2]}"
         )
+def payroll_summary():
+
+    print("\nPAYROLL SUMMARY\n")
+
+    cursor.execute(
+        "SELECT salary FROM employees"
+    )
+
+    rows = cursor.fetchall()
+
+    if len(rows) == 0:
+
+        print(
+            "No employees found"
+        )
+
+        return
+
+    total = 0
+
+    for row in rows:
+
+        total += row[0]
+
+    average = total / len(rows)
+
+    print(
+        f"Total Employees: {len(rows)}"
+    )
+
+    print(
+        f"Total Salary: ₹{total}"
+    )
+
+    print(
+        f"Average Salary: ₹{average:.2f}"
+    )
 
 print(
     "\nEMPLOYEE PAYROLL SYSTEM"
@@ -82,6 +119,7 @@ print(
 
 print("1 - Add Employee")
 print("2 - View Employees")
+print("3 - Payroll Summary")
 
 choice = input(
     "\nEnter choice: "
@@ -95,22 +133,7 @@ elif choice == "2":
 
     view_employees()
 
-def view_employees():
+elif choice == "3":
 
-    print("\nALL EMPLOYEES\n")
+    payroll_summary()
 
-    cursor.execute(
-        "SELECT * FROM employees"
-    )
-
-    employees = cursor.fetchall()
-
-    print(
-        "ID | Name | Salary"
-    )
-
-    for row in employees:
-
-        print(
-            f"{row[0]} | {row[1]} | ₹{row[2]}"
-        )
