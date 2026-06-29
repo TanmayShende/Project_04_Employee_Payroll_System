@@ -21,9 +21,54 @@ cursor.execute(
 """
 )
 
-
 connection.commit()
 
-print("\nEMPLOYEE PAYROLL SYSTEM")
 
-print("Database Ready")
+def add_employee():
+
+    name = input(
+        "\nEnter employee name: "
+    )
+
+    salary = int(
+        input(
+            "Enter salary: "
+        )
+    )
+
+    cursor.execute(
+        """
+        INSERT INTO employees(
+        name,
+        salary
+        )
+        VALUES (?,?)
+        """,
+        (
+            name,
+            salary
+        )
+    )
+
+    connection.commit()
+
+    print(
+        "\nEmployee added"
+    )
+
+
+print(
+    "\nEMPLOYEE PAYROLL SYSTEM"
+)
+
+print(
+    "1 - Add Employee"
+)
+
+choice = input(
+    "\nEnter choice: "
+)
+
+if choice == "1":
+
+    add_employee()
