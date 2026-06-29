@@ -55,15 +55,33 @@ def add_employee():
     print(
         "\nEmployee added"
     )
+    
+def view_employees():
 
+    print("\nALL EMPLOYEES\n")
+
+    cursor.execute(
+        "SELECT * FROM employees"
+    )
+
+    employees = cursor.fetchall()
+
+    print(
+        "ID | Name | Salary"
+    )
+
+    for row in employees:
+
+        print(
+            f"{row[0]} | {row[1]} | ₹{row[2]}"
+        )
 
 print(
     "\nEMPLOYEE PAYROLL SYSTEM"
 )
 
-print(
-    "1 - Add Employee"
-)
+print("1 - Add Employee")
+print("2 - View Employees")
 
 choice = input(
     "\nEnter choice: "
@@ -72,3 +90,27 @@ choice = input(
 if choice == "1":
 
     add_employee()
+
+elif choice == "2":
+
+    view_employees()
+
+def view_employees():
+
+    print("\nALL EMPLOYEES\n")
+
+    cursor.execute(
+        "SELECT * FROM employees"
+    )
+
+    employees = cursor.fetchall()
+
+    print(
+        "ID | Name | Salary"
+    )
+
+    for row in employees:
+
+        print(
+            f"{row[0]} | {row[1]} | ₹{row[2]}"
+        )
