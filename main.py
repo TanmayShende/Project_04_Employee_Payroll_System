@@ -23,6 +23,7 @@ cursor.execute(
 
 connection.commit()
 
+# Get validated salary input
 def get_salary():
 
     while True:
@@ -51,6 +52,7 @@ def get_salary():
                 "\nEnter numbers only"
             )
 
+# Add new employee
 def add_employee():
 
     name = input(
@@ -79,6 +81,7 @@ def add_employee():
         "\nEmployee added"
     )
 
+# View all employees
 def view_employees():
 
     print("\nALL EMPLOYEES\n")
@@ -89,6 +92,12 @@ def view_employees():
 
     employees = cursor.fetchall()
 
+    if len(employees) == 0:
+
+        print("No employees found")
+
+        return
+
     print(
         "ID | Name | Salary"
     )
@@ -96,9 +105,10 @@ def view_employees():
     for row in employees:
 
         print(
-    f"{row[0]} | {row[1].strip()} | ₹{row[2]}"
-)
+            f"{row[0]} | {row[1].strip()} | ₹{row[2]}"
+        )
         
+# Display payroll summary
 def payroll_summary():
 
   
@@ -139,6 +149,7 @@ def payroll_summary():
         f"Average Salary: ₹{average:.2f}"
     )
 
+# Search employee by name
 def search_employee():
 
     employee = input(
@@ -170,6 +181,7 @@ def search_employee():
             "\nEmployee not found"
         )
 
+# Delete employee by name
 def delete_employee():
 
     employee = input(
@@ -200,6 +212,7 @@ def delete_employee():
             "\nEmployee not found"
         )
 
+# Display highest paid employee
 def highest_paid_employee():
 
     print("\nHIGHEST PAID EMPLOYEE\n")
@@ -218,7 +231,7 @@ def highest_paid_employee():
     if employee:
 
         print(
-            f"Name: {employee[0]}"
+            f"Name: {employee[0].strip()}"
         )
 
         print(
@@ -231,6 +244,7 @@ def highest_paid_employee():
             "No employees found"
         )
 
+# Main application menu
 def main():
 
     while True:
@@ -283,3 +297,4 @@ def main():
 
 
 main()
+connection.close()
