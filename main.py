@@ -28,7 +28,7 @@ def add_employee():
 
     name = input(
         "\nEnter employee name: "
-    )
+    ).strip()
 
     salary = int(
         input(
@@ -73,9 +73,12 @@ def view_employees():
     for row in employees:
 
         print(
-            f"{row[0]} | {row[1]} | ₹{row[2]}"
-        )
+    f"{row[0]} | {row[1].strip()} | ₹{row[2]}"
+)
+        
 def payroll_summary():
+
+  
 
     print("\nPAYROLL SUMMARY\n")
 
@@ -113,6 +116,37 @@ def payroll_summary():
         f"Average Salary: ₹{average:.2f}"
     )
 
+def search_employee():
+
+    employee = input(
+        "\nEnter employee name: "
+    ).strip()
+
+    cursor.execute(
+        """
+        SELECT *
+        FROM employees
+        WHERE TRIM(LOWER(name)) = TRIM(LOWER(?))
+        """,
+        (
+            employee,
+        )
+    )
+
+    result = cursor.fetchone()
+
+    if result:
+
+        print(
+            f"\n{result[1].strip()} | ₹{result[2]}"
+        )
+
+    else:
+
+        print(
+            "\nEmployee not found"
+        )
+
 print(
     "\nEMPLOYEE PAYROLL SYSTEM"
 )
@@ -120,6 +154,7 @@ print(
 print("1 - Add Employee")
 print("2 - View Employees")
 print("3 - Payroll Summary")
+print("4 - Search Employee")
 
 choice = input(
     "\nEnter choice: "
@@ -136,4 +171,8 @@ elif choice == "2":
 elif choice == "3":
 
     payroll_summary()
+
+elif choice == "4":
+
+    search_employee()
 
