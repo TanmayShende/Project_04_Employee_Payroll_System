@@ -23,6 +23,33 @@ cursor.execute(
 
 connection.commit()
 
+def get_salary():
+
+    while True:
+
+        try:
+
+            salary = int(
+                input(
+                    "Enter salary: "
+                )
+            )
+
+            if salary < 0:
+
+                print(
+                    "\nSalary cannot be negative"
+                )
+
+                continue
+
+            return salary
+
+        except ValueError:
+
+            print(
+                "\nEnter numbers only"
+            )
 
 def add_employee():
 
@@ -30,11 +57,7 @@ def add_employee():
         "\nEnter employee name: "
     ).strip()
 
-    salary = int(
-        input(
-            "Enter salary: "
-        )
-    )
+    salary = get_salary()
 
     cursor.execute(
         """
