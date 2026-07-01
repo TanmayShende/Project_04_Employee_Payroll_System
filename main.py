@@ -200,6 +200,37 @@ def delete_employee():
             "\nEmployee not found"
         )
 
+def highest_paid_employee():
+
+    print("\nHIGHEST PAID EMPLOYEE\n")
+
+    cursor.execute(
+        """
+        SELECT name, salary
+        FROM employees
+        ORDER BY salary DESC
+        LIMIT 1
+        """
+    )
+
+    employee = cursor.fetchone()
+
+    if employee:
+
+        print(
+            f"Name: {employee[0]}"
+        )
+
+        print(
+            f"Salary: ₹{employee[1]}"
+        )
+
+    else:
+
+        print(
+            "No employees found"
+        )
+
 def main():
 
     while True:
@@ -211,7 +242,8 @@ def main():
         print("3 - Payroll Summary")
         print("4 - Search Employee")
         print("5 - Delete Employee")
-        print("6 - Exit")
+        print("6 - Highest Paid Employee")
+        print("7 - Exit")
 
         choice = input("\nEnter choice: ")
 
@@ -236,6 +268,10 @@ def main():
             delete_employee()
 
         elif choice == "6":
+
+            highest_paid_employee()
+
+        elif choice == "7":
 
             print("\nGoodbye")
 
