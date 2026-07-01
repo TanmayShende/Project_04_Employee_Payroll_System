@@ -177,36 +177,50 @@ def delete_employee():
             "\nEmployee not found"
         )
 
-print(
-    "\nEMPLOYEE PAYROLL SYSTEM"
-)
+def main():
 
-print("1 - Add Employee")
-print("2 - View Employees")
-print("3 - Payroll Summary")
-print("4 - Search Employee")
-print("5 - Delete Employee")
+    while True:
 
-choice = input(
-    "\nEnter choice: "
-)
+        print("\nEMPLOYEE PAYROLL SYSTEM")
 
-if choice == "1":
+        print("1 - Add Employee")
+        print("2 - View Employees")
+        print("3 - Payroll Summary")
+        print("4 - Search Employee")
+        print("5 - Delete Employee")
+        print("6 - Exit")
 
-    add_employee()
+        choice = input("\nEnter choice: ")
 
-elif choice == "2":
+        if choice == "1":
 
-    view_employees()
+            add_employee()
 
-elif choice == "3":
+        elif choice == "2":
 
-    payroll_summary()
+            view_employees()
 
-elif choice == "4":
+        elif choice == "3":
 
-    search_employee()
+            payroll_summary()
 
-elif choice == "5":
+        elif choice == "4":
 
-    delete_employee()
+            search_employee()
+
+        elif choice == "5":
+
+            delete_employee()
+
+        elif choice == "6":
+
+            print("\nGoodbye")
+
+            break
+
+        else:
+
+            print("\nInvalid choice")
+
+
+main()
