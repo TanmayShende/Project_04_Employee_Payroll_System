@@ -147,6 +147,36 @@ def search_employee():
             "\nEmployee not found"
         )
 
+def delete_employee():
+
+    employee = input(
+        "\nEnter employee name: "
+    ).strip()
+
+    cursor.execute(
+        """
+        DELETE FROM employees
+        WHERE TRIM(LOWER(name)) = TRIM(LOWER(?))
+        """,
+        (
+            employee,
+        )
+    )
+
+    connection.commit()
+
+    if cursor.rowcount > 0:
+
+        print(
+            "\nEmployee deleted"
+        )
+
+    else:
+
+        print(
+            "\nEmployee not found"
+        )
+
 print(
     "\nEMPLOYEE PAYROLL SYSTEM"
 )
@@ -155,6 +185,7 @@ print("1 - Add Employee")
 print("2 - View Employees")
 print("3 - Payroll Summary")
 print("4 - Search Employee")
+print("5 - Delete Employee")
 
 choice = input(
     "\nEnter choice: "
@@ -176,3 +207,6 @@ elif choice == "4":
 
     search_employee()
 
+elif choice == "5":
+
+    delete_employee()
